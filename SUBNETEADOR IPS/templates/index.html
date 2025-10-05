@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subneteador IP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>Calculadora de Subredes El Yisus</h1>
+
+            <form method="POST">
+                <label for="ip_base">Dirección IP base:</label>
+                <input type="text" name="ip_base" id="ip_base" placeholder="Ejemplo: 192.168.1.0" required>
+
+                <label for="hosts_requeridos">Cantidad de Hosts requeridos:</label>
+                <input type="number" name="hosts_requeridos" id="hosts_requeridos" placeholder="Ejemplo: 50" required>
+
+                <button type="submit">Calcular</button>
+            </form>
+
+            {% if error %}
+            <div class="error">{{ error }}</div>
+            {% endif %}
+
+            {% if resultado %}
+            <div class="results">
+                <h2>Resultados</h2>
+                <p><b>Prefijo:</b> /{{ resultado.prefijo }}</p>
+                <p><b>Máscara:</b> {{ resultado.mascara }}</p>
+                <p><b>IP de Red:</b> {{ resultado.ip_red }}</p>
+                <p><b>IP de Broadcast:</b> {{ resultado.broadcast }}</p>
+                <p><b>Rango usable:</b> {{ resultado.rango }}</p>
+                <p><b>Hosts utilizables:</b> {{ resultado.hosts_disponibles }}</p>
+                <p><b>Gateway:</b> {{ resultado.gateway }}</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
